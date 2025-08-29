@@ -27,3 +27,5 @@ npm run lint
 
 
 ![demo](./img/demo.png)
+
+![demo](./img/demo2.png)
