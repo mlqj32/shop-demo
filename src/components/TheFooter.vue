@@ -9,7 +9,7 @@
     </div>
     <div class="footer-bd ">
       <p style="padding-left: 40%;cursor: pointer;">
-        <em>&copy;面灵气酱  Vue期末作业</em>
+        <em>&copy;星薇Star  Vue期末作业</em>
       </p>
     </div>
   </div>

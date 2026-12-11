@@ -60,7 +60,7 @@
           alert('请输入密码！');
           return false;
         }
-        if(user!=='面灵气酱' || password!=='123456' ){
+        if(user!=='星薇Star' || password!=='123456' ){
           alert('您输入的账号或密码错误！');
           return false;
         }else{

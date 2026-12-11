@@ -22,7 +22,7 @@
           <p class="buy-footer-address">
             <span class="buy-line-title">收货人：</span>
             <span class="buy-address-detail">
-              <span class="buy-user">面灵气酱 </span>
+              <span class="buy-user">星薇Star </span>
               <span class="buy-phone">182****8405</span>
             </span>
           </p>
