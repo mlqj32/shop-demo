@@ -1,5 +1,5 @@
 <template>
-  <div style="cursor: pointer;">
+  <div class="store-hero">
       <!--全部分类 -->
       <div id="nav" class="navfull">
         <div class="area clearfix">
@@ -33,6 +33,7 @@
       </div>
 
 
+      <slot/>
       <!--右侧导航 -->
 
       <div class="marqueen">

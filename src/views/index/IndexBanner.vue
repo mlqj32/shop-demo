@@ -9,7 +9,7 @@
         </ul>
         <ul id="btnUI" class="count">
           <li v-for="num in 4" :key="num" @mouseover='change(num)' :class='{current:num==index}'>
-            {{num}}
+            <button type="button" @click="change(num)" :aria-label="'切换到第'+num+'张广告'">{{num}}</button>
           </li>
         </ul>
       </div>
@@ -54,97 +54,24 @@ export default {
       }
     }
   },
+  beforeUnmount() { clearInterval(this.timer); },
   mounted : function(){
     // 过3秒钟图片轮换
     this.timer = setInterval(this.next,3000);
   }
 }
 </script>
-<style lang="scss" scoped>
-  #box {
-    position: relative;/*设置相对定位*/
-    width: 100%;/*设置宽度*/
-    height: 455px;/*设置高度*/
-    background: #fff;/*设置背景颜色*/
-    border-radius: 5px;/*设置圆角边框*/
-  }
-  #box .list {
-    position: relative;/*设置相对定位*/
-    height: 455px;/*设置高度*/
-  }
-  @media only screen and (min-width: 1450px){
-    #box .list li {
-      width: 50%;/*设置宽度*/
-      height: 50%;/*设置高度*/
-      margin: auto;/*设置外边距*/
-      margin-top: 0;/*设置上外边距*/
-      position: absolute;/*设置绝对定位*/
-      top: 0; /*设置到父元素顶端的距离*/
-      left: 0; /*设置到父元素左端的距离*/
-      bottom: 0; /*设置到父元素底端的距离*/
-      right: 0;/*设置到父元素右端的距离*/
-    }
-    #box .count {
-      position: absolute;/*设置绝对定位*/
-      left: 900px;/*设置到父元素左端的距离*/
-      bottom: 5px;/*设置到父元素底端的距离*/
-    }
-  }
-  @media  screen and (min-width: 800px) and (max-width: 1450px){
-    #box .list li {
-      width: 50%;/*设置宽度*/
-      height: 50%;/*设置高度*/
-      margin: auto;/*设置外边距*/
-      margin-top: 0;/*设置上外边距*/
-      position: absolute;/*设置绝对定位*/
-      top: 0; /*设置到父元素顶端的距离*/
-      left: -100px; /*设置到父元素左端的距离*/
-      bottom: 0; /*设置到父元素底端的距离*/
-      right: 0;/*设置到父元素右端的距离*/
-    }
-    #box .list li img{
-      width: 120%;/*设置宽度*/
-    }
-    #box .count {
-      position: absolute;/*设置绝对定位*/
-      left: 700px;/*设置到父元素左端的距离*/
-      bottom: 5px;/*设置到父元素底端的距离*/
-    }
-  }
-  @media  screen and (max-width: 400px){
-    #box{
-      display: none;/*设置元素隐藏*/
-    }
-  }
-  #box .list li.current {
-    opacity: 1;/*设置元素完全不透明*/
-  }
-  #box .count li {
-    color: #fff;/*设置文字颜色*/
-    float: left;/*设置左浮动*/
-    width: 20px;/*设置宽度*/
-    height: 20px;/*设置高度*/
-    line-height: 20px;/*设置行高*/
-    text-align: center;/*设置文本居中显示*/
-    cursor: pointer;/*设置鼠标光标形状*/
-    margin-right: 5px;/*设置右外边距*/
-    overflow: hidden;/*设置溢出部分隐藏*/
-    background: #6D6B6A;/*设置背景颜色*/
-    opacity: 0.7;/*设置不透明度*/
-    border-radius: 20px;/*设置圆角边框*/
-  }
-  #box .count li.current {
-    color: #fff;/*设置文字颜色*/
-    opacity: 0.7;/*设置不透明度*/
-    font-weight: 700;/*设置文字粗细*/
-    background: #f60;/*设置背景颜色*/
-    transition:all .6s ease;/*设置过渡效果*/
-  }
-  /* 设置过渡属性 */
-  .fade-enter-active, .fade-leave-active{
-    transition: all 1s;
-  }
-  .fade-enter, .fade-leave-to{
-    opacity: 0;
-  }
+<style scoped>
+.banner { min-width: 0; height: 100%; }
+#demo-slider-0 { margin: 0; border: 0; box-shadow: none; height: 100%; background: #faf6f0; }
+#box { position: relative; width: 100%; height: 100%; min-height: 250px; overflow: hidden; }
+#box .list, #box .list > div { margin: 0; width: 100%; height: 100%; }
+#box .list li { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+#box .list img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#box .count { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; margin: 0; z-index: 2; }
+#box .count button { display: block; border: 0; width: 28px; height: 28px; border-radius: 50%; color: white; background: #555b; cursor: pointer; }
+#box .count .current button { background: #d2364c; }
+.fade-enter-active,.fade-leave-active { transition: opacity .5s; }
+.fade-enter-from,.fade-leave-to { opacity: 0; }
+@media(max-width:760px) { #box { min-height: 0; aspect-ratio: 1.7; } }
 </style>

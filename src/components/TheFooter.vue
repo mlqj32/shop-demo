@@ -1,14 +1,14 @@
 <template>
   <div class="footer ">
     <div class="footer-hd ">
-      <p style="padding-left: 46%;">
+      <p style="text-align: center;">
         <b>|</b>
         <a href="javascript:void(0)" @click="show">回到顶部</a>
         <b>|</b>
       </p>
     </div>
     <div class="footer-bd ">
-      <p style="padding-left: 40%;cursor: pointer;">
+      <p style="text-align: center;cursor: pointer;">
         <em>&copy;星薇Star  Vue期末作业</em>
       </p>
     </div>

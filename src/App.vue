@@ -18,4 +18,5 @@
 @import "./assets/css/admin.css";
 @import "./assets/css/demo.css";
 @import "./assets/css/hmstyle.css";
+@import "./assets/css/responsive.css";
 </style>
